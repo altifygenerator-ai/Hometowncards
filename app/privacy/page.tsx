@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 export const metadata:Metadata={
  title:'Privacy Policy',
+ openGraph:{url:'/privacy',title:'Privacy Policy | Hometown Card Shop',images:['/opengraph-image']},
  description:'How Hometown Card Shop collects, uses and protects customer, shopkeeper and connected eBay seller information.',
  alternates:{canonical:'/privacy'},
  robots:{index:true,follow:true}

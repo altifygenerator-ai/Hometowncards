@@ -1,5 +1,5 @@
 import Link from 'next/link';
-export const metadata={title:'Independent Dealer Terms | Hometown Card Shop',description:'Terms and responsibilities for independent sports card dealers using Hometown Card Shop.'};
+export const metadata={title:'Independent Dealer Terms',alternates:{canonical:'/seller-terms'},openGraph:{url:'/seller-terms',title:'Independent Dealer Terms | Hometown Card Shop',images:['/opengraph-image']},description:'Terms and responsibilities for independent sports card dealers using Hometown Card Shop.'};
 export default function SellerTerms(){return <section className="shell editorial"><div className="editorial-prose">
  <span className="kicker">SELLER AGREEMENT</span><h1>Independent Dealer Terms</h1>
  <p>Effective October 20, 2026 · Hometown Card Shop</p>

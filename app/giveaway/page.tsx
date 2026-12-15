@@ -4,7 +4,12 @@ import {GiveawayEntry} from '@/components/giveaway-entry';
 import {GiveawayCountdown} from '@/components/giveaway-countdown';
 import {MUSIAL_GIVEAWAY_END_LABEL,MUSIAL_GIVEAWAY_CLOSING_INSTANT} from '@/lib/giveaway-config';
 export const dynamic='force-dynamic';
-export const metadata={title:'Win a Signed 1962 Topps Stan Musial #50 | Hometown Card Shop',description:'Free entry for a chance to win a 1962 Topps #50 Stan Musial card bearing an on-card signature. Closes December 1, 2026 at 11:59 PM Central. No purchase necessary.'};
+export const metadata = {
+ title: 'Signed 1962 Topps Stan Musial Giveaway Archive',
+ description: 'Entries closed December 1, 2026. See the signed 1962 Topps #50 Stan Musial card, prize details and entry rules from Hometown Card Shop.',
+ alternates: {canonical:'/giveaway'},
+ openGraph: {url:'/giveaway',title:'Stan Musial Giveaway Closed | Hometown Card Shop',images:['/images/giveaway/stan-musial-front.jpg']},
+};
 type G={prize_title:string;prize_description:string;prize_image_url:string|null;approximate_retail_value_cents:number|null;rules_text:string;organizer_contact:string;facebook_page_url:string|null;starts_at:string|null;ends_at:string|null;entries_open:boolean;drawn_at:string|null};
 export default async function Giveaway({searchParams}:{searchParams:Promise<{entry?:string}>}){
  const params=await searchParams;
@@ -17,7 +22,7 @@ export default async function Giveaway({searchParams}:{searchParams:Promise<{ent
   {src:frontPhoto,alt:'Front of the 1962 Topps #50 Stan Musial giveaway card showing the on-card signature',label:'Front / signature'},
   {src:'/images/giveaway/stan-musial-back.jpg',alt:'Back of the 1962 Topps #50 Stan Musial giveaway card',label:'Back / 1962 Topps #50'}
  ];
- return <><section className="inner-hero giveaway-hero"><div className="shell"><span className="kicker">FREE COLLECTOR GIVEAWAY</span><h1>Win a signed Stan Musial card.</h1><p>One lucky collector. One card with baseball history. No purchase or Facebook follow necessary.</p><div className="giveaway-clock-wrap"><p><strong>Closes: {MUSIAL_GIVEAWAY_END_LABEL}</strong></p><GiveawayCountdown/><a href="#enter-musial-giveaway" className="button button-primary">{isOpen?'Enter for free →':ended?'Giveaway ended':'See giveaway details ↓'}</a></div></div></section>
+ return <><section className="inner-hero giveaway-hero"><div className="shell"><span className="kicker">FREE COLLECTOR GIVEAWAY</span><h1>Signed Stan Musial card giveaway</h1><p>Entries are closed. Thanks to everyone who took part.</p><div className="giveaway-clock-wrap"><p><strong>Closed {MUSIAL_GIVEAWAY_END_LABEL}</strong></p><GiveawayCountdown/><a href="#enter-musial-giveaway" className="button button-primary">{isOpen?'Enter for free →':ended?'Giveaway ended':'See giveaway details ↓'}</a></div></div></section>
  <section className="shell dealer-landing"><div className="dealer-grid">
  <div className="dealer-benefits giveaway-prize"><span className="kicker">THE PRIZE</span><h2>{g?.prize_title||'1962 Topps #50 Stan Musial signed card'}</h2>
  <div className="giveaway-photos">
@@ -32,7 +37,7 @@ export default async function Giveaway({searchParams}:{searchParams:Promise<{ent
  {g?.rules_text&&<details style={{marginTop:24}}><summary><strong>Official Giveaway Rules</strong></summary><p style={{whiteSpace:'pre-wrap'}}>{g.rules_text}</p></details>}
  {g?.organizer_contact&&<p>Organizer: {g.organizer_contact}</p>}
  <p className="dealer-form-note">Not sponsored, endorsed, administered by or associated with Facebook. Facebook is released from liability by participants to the extent permitted by law.</p>
- </div><section className="dealer-form-wrap" id="enter-musial-giveaway"><span className="kicker">FREE ENTRY</span><h2>{ended?'Giveaway ended':isOpen?'Enter the drawing':'Entries opening soon'}</h2>
+ </div><section className="dealer-form-wrap" id="enter-musial-giveaway"><span className="kicker">ENTRY STATUS</span><h2>{ended?'Giveaway ended':isOpen?'Enter the drawing':'Entries opening soon'}</h2>
  {params.entry==='confirmed'?<div className="dealer-thanks"><h2>Entry confirmed!</h2><p>Your free entry is now verified. Thanks for joining.</p></div>:params.entry==='expired'||params.entry==='invalid'?<p role="alert">This confirmation link is invalid or expired.</p>:null}
  {params.entry!=='confirmed'&&<GiveawayEntry isOpen={isOpen} isEnded={ended}/>}</section></div></section></>;
 }
