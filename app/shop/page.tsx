@@ -3,7 +3,7 @@ import type {Metadata} from 'next';
 import {searchProducts,sportsFor,getTeamOptions} from '@/lib/catalog';
 import type {SearchFilters} from '@/lib/catalog';
 import {getCatalog} from '@/lib/catalog-db';import {ProductCard} from '@/components/product-card';import {Icon} from '@/components/icons';
-export const metadata:Metadata={title:'Sports Cards & Collectibles Marketplace',description:'Shop Hometown Card Shop cards and listings from approved independent sellers. Filter trading cards by sport, team, year, shop and price.',alternates:{canonical:'/shop'}};
+export const metadata:Metadata={title:'Sports Cards & Collectibles Marketplace',description:'Shop Hometown Card Shop cards and listings from approved independent sellers. Filter trading cards by sport, team, year, shop and price.',openGraph:{url:'/shop',title:'Sports Cards & Collectibles Marketplace | Hometown Card Shop',description:'Shop Hometown Card Shop cards and listings from approved independent sellers. Filter trading cards by sport, team, year, shop and price.',images:['/opengraph-image']},alternates:{canonical:'/shop'}};
 type Props={searchParams:Promise<{[key:string]:string|string[]|undefined}>};
 function first(p:string|string[]|undefined){return typeof p==='string'?p:''}
 export default async function Shop({searchParams}:Props){const p=await searchParams;const filters:SearchFilters={search:first(p.search),sport:first(p.sport),team:first(p.team),year:first(p.year),sort:first(p.sort),page:first(p.page),seller:first(p.seller)};

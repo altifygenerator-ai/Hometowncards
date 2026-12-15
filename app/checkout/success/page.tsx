@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {OrderConfirmation} from '@/components/order-confirmation';
-export const metadata={title:'Thank you for your order'};
+export const metadata={title:'Thank you for your order',robots:{index:false,follow:false}};
 export default function CheckoutSuccess(){
  return <section className="shell editorial"><div className="editorial-prose">
  <span className="kicker">THANKS FOR SHOPPING SMALL</span>

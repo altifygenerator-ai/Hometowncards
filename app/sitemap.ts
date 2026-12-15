@@ -7,6 +7,8 @@ export const revalidate = 900;
 
 const routes = [
   { path: '/', priority: 1, changeFrequency: 'weekly' as const },
+  { path: '/sellers', priority: 0.8, changeFrequency: 'weekly' as const },
+  { path: '/sell', priority: 0.7, changeFrequency: 'monthly' as const },
   { path: '/shop', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/categories', priority: 0.85, changeFrequency: 'weekly' as const },
   { path: '/sports/baseball', priority: 0.9, changeFrequency: 'weekly' as const },
@@ -21,7 +23,7 @@ const routes = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = routes.map((route) => ({
     url: baseUrl + route.path,
-    lastModified: contentUpdated,
+    ...(route.path === "/" || ["/sell", "/sellers"].includes(route.path) ? {} : { lastModified: contentUpdated }),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

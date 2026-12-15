@@ -33,7 +33,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {sport}=await params;
  if(!(sport in sports))return {title:'Cards not found',robots:{index:false,follow:false}};
  const item=sports[sport as SportKey];
- return {title:item.heading+' for Sale',description:item.description,alternates:{canonical:'/sports/'+sport},openGraph:{title:item.heading+' | Hometown Card Shop',description:item.description}};
+ return {title:item.heading+' for Sale',description:item.description,alternates:{canonical:'/sports/'+sport},openGraph:{url:'/sports/'+sport,images:['/opengraph-image'],title:item.heading+' | Hometown Card Shop',description:item.description}};
 }
 export default async function SportLanding({params}:Props){
  const {sport}=await params;
